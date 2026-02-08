@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Third Year - A Celebration of Growth</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f5f0;
+            color: #2c2c2c;
+            overflow-x: hidden;
+        }
+
+        .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f5f5f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c0c0c0;
+            border-radius: 4px;
+        }
+
+        /* Animation Keyframes */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        @keyframes float-delayed {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(-2deg); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes drift {
+            0% { transform: translateX(0) translateY(0); }
+            33% { transform: translateX(30px) translateY(-20px); }
+            66% { transform: translateX(-20px) translateY(10px); }
+            100% { transform: translateX(0) translateY(0); }
+        }
+
+        @keyframes scale-in {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes slide-up {
+            from { transform: translateY(60px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes reveal-text {
+            from { clip-path: inset(0 100% 0 0); }
+            to { clip-path: inset(0 0 0 0); }
+        }
+
+        /* Utility Classes */
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: float-delayed 7s ease-in-out infinite;
+        }
+        .animate-shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite;
+        }
+        .animate-drift {
+            animation: drift 20s ease-in-out infinite;
+        }
+
+        /* Scroll-driven Animations */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .parallax-layer {
+            will-change: transform;
+        }
+
+        /* Metallic Text Effect */
+        .metallic-text {
+            background: linear-gradient(135deg, #e8e8e8 0%, #ffffff 25%, #d4d4d4 50%, #ffffff 75%, #e8e8e8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .silver-gradient {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 50%, #ffffff 100%);
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Balloon Shape */
+        .balloon-3 {
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.15));
+            transition: transform 0.3s ease;
+        }
+        .balloon-3:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+
+        /* Image Mask */
+        .soft-mask {
+            mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+        }
+
+        /* Stagger Children */
+        .stagger-children > * {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        .stagger-children.visible > *:nth-child(1) { animation: slide-up 0.8s 0.1s forwards; }
+        .stagger-children.visible > *:nth-child(2) { animation: slide-up 0.8s 0.2s forwards; }
+        .stagger-children.visible > *:nth-child(3) { animation: slide-up 0.8s 0.3s forwards; }
+        .stagger-children.visible > *:nth-child(4) { animation: slide-up 0.8s 0.4s forwards; }
+
+        /* Custom Cursor */
+        .cursor-dot {
+            width: 20px;
+            height: 20px;
+            background: rgba(192, 192, 192, 0.6);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.2s ease;
+            mix-blend-mode: difference;
+        }
+
+        /* Navigation */
+        .nav-hidden {
+            transform: translateY(-100%);
+            opacity: 0;
+        }
+        .nav-visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Horizontal Scroll Section */
+        .horizontal-scroll-container {
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        .horizontal-scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+        .scroll-card {
+            scroll-snap-align: center;
+            flex: 0 0 auto;
+        }
+
+        /* Photo frame effect */
+        .photo-frame {
+            position: relative;
+            overflow: hidden;
+        }
+        .photo-frame::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 1px solid rgba(255,255,255,0.4);
+            z-index: 10;
+            pointer-events: none;
+        }
+        .photo-frame img {
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .photo-frame:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Progress bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #c0c0c0, #ffffff, #c0c0c0);
+            z-index: 100;
+            transform-origin: left;
+            transform: scaleX(0);
+        }
+    </style>
+<base target="_blank">
+</head>
+<body class="antialiased selection:bg-gray-300 selection:text-gray-900">
+
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot hidden md:block" id="cursor"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 nav-hidden">
+        <div class="glass px-6 py-4 mx-4 mt-4 rounded-full max-w-6xl mx-auto flex justify-between items-center">
+            <div class="text-xl font-light tracking-widest serif text-gray-800">THREE</div>
+            <div class="flex gap-8 text-sm tracking-wide">
+                <a href="#story" class="hover:text-gray-500 transition-colors">Story</a>
+                <a href="#moments" class="hover:text-gray-500 transition-colors">Moments</a>
+                <a href="#wishes" class="hover:text-gray-500 transition-colors">Wishes</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-b from-blue-50 via-white to-gray-50">
+        
+        <!-- Background Elements -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-20 left-10 w-96 h-96 bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-drift"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-gray-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-drift" style="animation-delay: -5s;"></div>
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-white rounded-full opacity-50 filter blur-3xl"></div>
+        </div>
+
+        <!-- Grid Pattern Overlay -->
+        <div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(circle, #000 1px, transparent 1px); background-size: 50px 50px;"></div>
+
+        <!-- Main Content -->
+        <div class="relative z-10 container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            
+            <!-- Text Content -->
+            <div class="text-center md:text-left space-y-8 stagger-children" id="heroText">
+                <div class="inline-block px-4 py-2 rounded-full border border-gray-300 text-xs tracking-[0.3em] uppercase text-gray-500 mb-4">
+                    Chapter Three
+                </div>
+                <h1 class="serif text-6xl md:text-8xl lg:text-9xl font-normal leading-none text-gray-900">
+                    <span class="block overflow-hidden">
+                        <span class="block transform translate-y-full animate-[slide-up_1s_ease-out_forwards]">The</span>
+                    </span>
+                    <span class="block overflow-hidden">
+                        <span class="block transform translate-y-full animate-[slide-up_1s_0.2s_ease-out_forwards] metallic-text">Third</span>
+                    </span>
+                    <span class="block overflow-hidden">
+                        <span class="block transform translate-y-full animate-[slide-up_1s_0.4s_ease-out_forwards]">Year</span>
+                    </span>
+                </h1>
+                <p class="text-gray-600 text-lg md:text-xl max-w-md mx-auto md:mx-0 font-light leading-relaxed opacity-0 animate-[slide-up_1s_0.8s_ease-out_forwards]">
+                    A celebration of curiosity, growth, and the infinite possibilities that come with turning three.
+                </p>
+                <div class="opacity-0 animate-[slide-up_1s_1s_ease-out_forwards]">
+                    <button onclick="document.getElementById('story').scrollIntoView({behavior: 'smooth'})" 
+                            class="group relative px-8 py-4 bg-gray-900 text-white rounded-full overflow-hidden transition-all hover:scale-105 hover:shadow-2xl">
+                        <span class="relative z-10 flex items-center gap-2">
+                            Explore the Journey
+                            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                            </svg>
+                        </span>
+                        <div class="absolute inset-0 bg-gradient-to-r from-gray-700 to-gray-900 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Visual Content - Balloon -->
+            <div class="relative flex justify-center items-center h-[500px] md:h-[700px]">
+                <!-- Floating Balloon -->
+                <div class="relative animate-float cursor-pointer" id="balloon">
+                    <svg width="300" height="400" viewBox="0 0 300 400" class="balloon-3 drop-shadow-2xl">
+                        <defs>
+                            <linearGradient id="silverGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#f0f0f0;stop-opacity:1" />
+                                <stop offset="25%" style="stop-color:#ffffff;stop-opacity:1" />
+                                <stop offset="50%" style="stop-color:#d0d0d0;stop-opacity:1" />
+                                <stop offset="75%" style="stop-color:#e8e8e8;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#c0c0c0;stop-opacity:1" />
+                            </linearGradient>
+                            <filter id="glow">
+                                <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                                <feMerge>
+                                    <feMergeNode in="coloredBlur"/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        <!-- Balloon String -->
+                        <path d="M 150 280 Q 150 350 140 400" stroke="#ddd" stroke-width="2" fill="none"/>
+                        <!-- Balloon Body -->
+                        <path d="M 150 20 
+                                 C 80 20 30 80 30 150 
+                                 C 30 220 80 280 150 280 
+                                 C 220 280 270 220 270 150 
+                                 C 270 80 220 20 150 20 Z" 
+                              fill="url(#silverGradient)" 
+                              filter="url(#glow)"
+                              stroke="#e0e0e0" 
+                              stroke-width="1"/>
+                        <!-- Highlight -->
+                        <ellipse cx="100" cy="100" rx="30" ry="50" fill="rgba(255,255,255,0.6)" transform="rotate(-20 100 100)"/>
+                        <!-- Number 3 -->
+                        <text x="150" y="190" font-family="'Playfair Display', serif" font-size="120" fill="#a0a0a0" text-anchor="middle" font-weight="600" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.1);">3</text>
+                    </svg>
+                    
+                    <!-- Reflection/Shadow -->
+                    <div class="absolute -bottom-10 left-1/2 transform -translate-x-1/2 w-32 h-8 bg-black opacity-10 rounded-full blur-xl"></div>
+                </div>
+
+                <!-- Decorative Elements -->
+                <div class="absolute top-10 right-10 w-2 h-2 bg-gray-400 rounded-full animate-pulse"></div>
+                <div class="absolute bottom-20 left-10 w-3 h-3 bg-gray-300 rounded-full animate-pulse" style="animation-delay: 1s;"></div>
+                <div class="absolute top-1/3 right-0 w-2 h-2 bg-gray-400 rounded-full animate-pulse" style="animation-delay: 2s;"></div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2 opacity-60">
+            <span class="text-xs tracking-widest uppercase text-gray-500">Scroll</span>
+            <div class="w-px h-12 bg-gradient-to-b from-gray-400 to-transparent animate-pulse"></div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section id="story" class="relative py-32 bg-white overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-12 gap-12 items-center">
+                
+                <!-- Image Side -->
+                <div class="md:col-span-5 relative scroll-reveal">
+                    <div class="photo-frame rounded-2xl overflow-hidden shadow-2xl aspect-[3/4] bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=800&auto=format&fit=crop&q=80" 
+                             alt="Child looking up" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <!-- Floating Badge -->
+                    <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-gray-900 rounded-full flex items-center justify-center text-white animate-float-delayed shadow-xl">
+                        <div class="text-center">
+                            <div class="text-3xl serif">365</div>
+                            <div class="text-xs uppercase tracking-wider">Days</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Side -->
+                <div class="md:col-span-7 md:pl-12 space-y-8">
+                    <div class="scroll-reveal">
+                        <h2 class="serif text-5xl md:text-6xl text-gray-900 mb-6 leading-tight">
+                            Looking Up at <br>
+                            <span class="italic text-gray-500">Infinite</span> Possibilities
+                        </h2>
+                    </div>
+                    
+                    <div class="space-y-6 text-gray-600 text-lg leading-relaxed scroll-reveal">
+                        <p>
+                            Three years old. The age where every shadow tells a story, every concrete step is a mountain conquered, and silver balloons carry dreams higher than the clouds.
+                        </p>
+                        <p>
+                            In this moment of quiet wonder, we capture the essence of childhood—the unscripted pause, the gaze toward something just out of frame, the weight of a number that suddenly feels so significant.
+                        </p>
+                        <p class="text-gray-400 italic">
+                            "The third year is not just a number—it's the threshold between baby and child, between dependence and the first sweet taste of independence."
+                        </p>
+                    </div>
+
+                    <div class="flex gap-4 pt-4 scroll-reveal">
+                        <div class="flex items-center gap-3 px-6 py-3 bg-gray-50 rounded-full">
+                            <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                            <span class="text-sm text-gray-600">Growing</span>
+                        </div>
+                        <div class="flex items-center gap-3 px-6 py-3 bg-gray-50 rounded-full">
+                            <div class="w-2 h-2 bg-blue-400 rounded-full animate-pulse" style="animation-delay: 0.5s;"></div>
+                            <span class="text-sm text-gray-600">Exploring</span>
+                        </div>
+                        <div class="flex items-center gap-3 px-6 py-3 bg-gray-50 rounded-full">
+                            <div class="w-2 h-2 bg-purple-400 rounded-full animate-pulse" style="animation-delay: 1s;"></div>
+                            <span class="text-sm text-gray-600">Becoming</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Parallax Quote Section -->
+    <section class="relative h-[60vh] flex items-center justify-center overflow-hidden bg-fixed bg-center bg-cover" 
+             style="background-image: url('https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?w=1920&auto=format&fit=crop&q=80');">
+        <div class="absolute inset-0 bg-white/80 backdrop-blur-sm"></div>
+        <div class="relative z-10 text-center px-6 max-w-4xl scroll-reveal">
+            <svg class="w-16 h-16 mx-auto mb-8 text-gray-300 opacity-50" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+            </svg>
+            <blockquote class="serif text-4xl md:text-6xl text-gray-900 leading-tight mb-8">
+                Three is the magic number,<br>
+                <span class="text-gray-500 italic">where wonder meets wisdom.</span>
+            </blockquote>
+            <div class="w-24 h-px bg-gradient-to-r from-transparent via-gray-400 to-transparent mx-auto"></div>
+        </div>
+    </section>
+
+    <!-- Moments Gallery - Horizontal Scroll -->
+    <section id="moments" class="py-32 bg-gray-50 overflow-hidden">
+        <div class="container mx-auto px-6 mb-16">
+            <div class="flex justify-between items-end scroll-reveal">
+                <div>
+                    <h2 class="serif text-5xl text-gray-900 mb-4">Precious Moments</h2>
+                    <p class="text-gray-600 max-w-md">Swipe through the milestones that made this year unforgettable.</p>
+                </div>
+                <div class="hidden md:flex gap-2">
+                    <button onclick="scrollGallery('left')" class="p-3 rounded-full border border-gray-300 hover:bg-gray-900 hover:text-white transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                    </button>
+                    <button onclick="scrollGallery('right')" class="p-3 rounded-full border border-gray-300 hover:bg-gray-900 hover:text-white transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="horizontal-scroll-container px-6 gap-8 pb-8" id="galleryContainer">
+            <!-- Card 1 -->
+            <div class="scroll-card w-[300px] md:w-[400px] group">
+                <div class="photo-frame rounded-2xl overflow-hidden aspect-[4/5] mb-6 bg-white shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?w=600&auto=format&fit=crop&q=80" 
+                         alt="First steps" class="w-full h-full object-cover">
+                </div>
+                <div class="space-y-2">
+                    <div class="text-xs tracking-widest uppercase text-gray-400">Month 1</div>
+                    <h3 class="serif text-2xl text-gray-900">The First Day</h3>
+                    <p class="text-gray-600 text-sm">When the world seemed so big and the balloon so silver.</p>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="scroll-card w-[300px] md:w-[400px] group">
+                <div class="photo-frame rounded-2xl overflow-hidden aspect-[4/5] mb-6 bg-white shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1489710437720-ebb67ec84dd2?w=600&auto=format&fit=crop&q=80" 
+                         alt="Exploring" class="w-full h-full object-cover">
+                </div>
+                <div class="space-y-2">
+                    <div class="text-xs tracking-widest uppercase text-gray-400">Month 6</div>
+                    <h3 class="serif text-2xl text-gray-900">Concrete Jungles</h3>
+                    <p class="text-gray-600 text-sm">Finding adventure in modern architecture and open spaces.</p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="scroll-card w-[300px] md:w-[400px] group">
+                <div class="photo-frame rounded-2xl overflow-hidden aspect-[4/5] mb-6 bg-white shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1519689680058-324335c77eba?w=600&auto=format&fit=crop&q=80" 
+                         alt="Birthday" class="w-full h-full object-cover">
+                </div>
+                <div class="space-y-2">
+                    <div class="text-xs tracking-widest uppercase text-gray-400">Today</div>
+                    <h3 class="serif text-2xl text-gray-900">The Big Three</h3>
+                    <p class="text-gray-600 text-sm">Standing tall, looking forward, carrying dreams like balloons.</p>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="scroll-card w-[300px] md:w-[400px] group">
+                <div class="photo-frame rounded-2xl overflow-hidden aspect-[4/5] mb-6 bg-white shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1476703993599-0035a21b17a9?w=600&auto=format&fit=crop&q=80" 
+                         alt="Future" class="w-full h-full object-cover">
+                </div>
+                <div class="space-y-2">
+                    <div class="text-xs tracking-widest uppercase text-gray-400">Tomorrow</div>
+                    <h3 class="serif text-2xl text-gray-900">Infinite Horizons</h3>
+                    <p class="text-gray-600 text-sm">The journey continues beyond the frame.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Stats -->
+    <section class="py-32 bg-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute inset-0" style="background-image: repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(0,0,0,.05) 35px, rgba(0,0,0,.05) 70px);"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid md:grid-cols-3 gap-12 text-center">
+                <div class="scroll-reveal group">
+                    <div class="serif text-7xl md:text-8xl text-gray-200 group-hover:text-gray-900 transition-colors duration-500 mb-4 counter" data-target="1095">0</div>
+                    <div class="text-gray-600 uppercase tracking-widest text-sm">Days of Wonder</div>
+                </div>
+                <div class="scroll-reveal group" style="transition-delay: 0.2s;">
+                    <div class="serif text-7xl md:text-8xl text-gray-200 group-hover:text-gray-900 transition-colors duration-500 mb-4 counter" data-target="36">0</div>
+                    <div class="text-gray-600 uppercase tracking-widest text-sm">Months of Growth</div>
+                </div>
+                <div class="scroll-reveal group" style="transition-delay: 0.4s;">
+                    <div class="serif text-7xl md:text-8xl text-gray-200 group-hover:text-gray-900 transition-colors duration-500 mb-4">∞</div>
+                    <div class="text-gray-600 uppercase tracking-widest text-sm">Possibilities</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wishes Section -->
+    <section id="wishes" class="py-32 bg-gray-900 text-white relative overflow-hidden">
+        <!-- Background Animation -->
+        <div class="absolute inset-0">
+            <div class="absolute top-0 left-0 w-full h-full opacity-20">
+                <div class="absolute w-96 h-96 bg-blue-500 rounded-full filter blur-[128px] animate-drift"></div>
+                <div class="absolute bottom-0 right-0 w-96 h-96 bg-purple-500 rounded-full filter blur-[128px] animate-drift" style="animation-delay: -10s;"></div>
+            </div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-4xl mx-auto text-center mb-16 scroll-reveal">
+                <h2 class="serif text-5xl md:text-6xl mb-6">Birthday Wishes</h2>
+                <p class="text-gray-400 text-lg">Leave a wish for the journey ahead</p>
+            </div>
+
+            <!-- Wish Cards -->
+            <div class="grid md:grid-cols-3 gap-6 mb-16">
+                <div class="glass bg-white/5 backdrop-blur-lg p-8 rounded-2xl border border-white/10 hover:bg-white/10 transition-all scroll-reveal">
+                    <div class="text-4xl mb-4">🎈</div>
+                    <p class="text-gray-300 italic mb-4">"May your curiosity never fade and your balloons always fly high."</p>
+                    <div class="text-sm text-gray-500">— Family</div>
+                </div>
+                <div class="glass bg-white/5 backdrop-blur-lg p-8 rounded-2xl border border-white/10 hover:bg-white/10 transition-all scroll-reveal" style="transition-delay: 0.1s;">
+                    <div class="text-4xl mb-4">✨</div>
+                    <p class="text-gray-300 italic mb-4">"Three years of magic, laughter, and endless discovery."</p>
+                    <div class="text-sm text-gray-500">— Friends</div>
+                </div>
+                <div class="glass bg-white/5 backdrop-blur-lg p-8 rounded-2xl border border-white/10 hover:bg-white/10 transition-all scroll-reveal" style="transition-delay: 0.2s;">
+                    <div class="text-4xl mb-4">🌟</div>
+                    <p class="text-gray-300 italic mb-4">"The world is brighter with you in it. Keep shining."</p>
+                    <div class="text-sm text-gray-500">— Everyone</div>
+                </div>
+            </div>
+
+            <!-- Interactive Wish Form -->
+            <div class="max-w-xl mx-auto glass bg-white/5 backdrop-blur-lg p-8 rounded-3xl border border-white/10 scroll-reveal">
+                <form class="space-y-6" onsubmit="event.preventDefault(); alert('Wish sent with love! ✨');">
+                    <div>
+                        <input type="text" placeholder="Your name" 
+                               class="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-white/30 transition-colors">
+                    </div>
+                    <div>
+                        <textarea placeholder="Write your wish..." rows="4"
+                                  class="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 text-white placeholder-gray-500 focus:outline-none focus:border-white/30 transition-colors resize-none"></textarea>
+                    </div>
+                    <button type="submit" 
+                            class="w-full py-4 bg-white text-gray-900 rounded-xl font-medium hover:bg-gray-200 transition-all transform hover:scale-[1.02] active:scale-[0.98]">
+                        Send Wish 🎉
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-white border-t border-gray-100">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="serif text-2xl text-gray-900">THREE</div>
+            <div class="text-gray-500 text-sm">A celebration of childhood, captured in silver and light.</div>
+            <div class="flex gap-6 text-gray-400">
+                <a href="#" class="hover:text-gray-900 transition-colors">Instagram</a>
+                <a href="#" class="hover:text-gray-900 transition-colors">Archive</a>
+                <a href="#" class="hover:text-gray-900 transition-colors">Share</a>
+            </div>
+        </div>
+    </footer>
+
+   
+</body>
+</html>
